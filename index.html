@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<title>شرمب بيرتس — المنيوهات الكاملة | أنيميشن احترافي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Tajawal",system-ui,sans-serif;background:#1a2230;color:#fff;overflow-x:hidden}
+:root{--bg:#1a2230;--fg:#fff;--primary:#7ed957;--primary-fg:#0f1620;--card:#fcd34d;--card-fg:#1a2230;--muted:#9aa3b2;--border:rgba(255,255,255,.15)}
+a{text-decoration:none;color:inherit}
+img,video{display:block;max-width:100%}
+
+/* ========== أنيميشن قوية جداً ========== */
+@keyframes floatIn {
+  0% { opacity: 0; transform: translateY(80px) scale(0.8); filter: blur(10px); }
+  60% { opacity: 0.8; transform: translateY(-10px) scale(1.02); filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(150px) rotate(10deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(0); }
+}
+
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-150px) rotate(-10deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(0); }
+}
+
+@keyframes zoomInBounce {
+  0% { opacity: 0; transform: scale(0.3) rotate(-15deg); }
+  50% { opacity: 0.9; transform: scale(1.05) rotate(2deg); }
+  70% { transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 0 0 rgba(126,217,87,0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(126,217,87,0); }
+  100% { box-shadow: 0 0 0 0 rgba(126,217,87,0); }
+}
+
+@keyframes shakeGlow {
+  0% { transform: translateX(0); text-shadow: 0 0 0 var(--primary); }
+  25% { transform: translateX(-5px); text-shadow: 0 0 10px var(--primary); }
+  75% { transform: translateX(5px); text-shadow: 0 0 10px var(--primary); }
+  100% { transform: translateX(0); text-shadow: 0 0 0 var(--primary); }
+}
+
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.1) rotate(-180deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(5deg); }
+  70% { transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes fadeInUpShake {
+  0% { opacity: 0; transform: translateY(60px); }
+  70% { opacity: 0.9; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes particleGlow {
+  0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+  50% { background-position: 100% 50%; filter: hue-rotate(10deg); }
+  100% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+}
+
+/* تطبيقات الأنيميشن */
+.hero{position:relative;height:100vh;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.2) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.55) 100%);z-index:1}
+.nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:24px 56px;flex-wrap:wrap;gap:12px;animation:slideInLeft 0.8s cubic-bezier(0.68,-0.55,0.265,1.55) forwards}
+.nav-links{display:flex;gap:32px;font-size:14px;font-weight:500}
+.nav-links a{transition:all 0.3s;text-shadow:0 1px 4px rgba(0,0,0,.5);position:relative}
+.nav-links a:hover{color:var(--primary);transform:translateY(-3px)}
+.nav-links a.active{color:var(--primary);border-bottom:2px solid var(--primary);padding-bottom:4px}
+.logo-image img{height:90px;width:auto;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5));animation:zoomInBounce 0.8s ease}
+.hero-content{position:relative;z-index:2;height:calc(100% - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.badge{border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);padding:8px 20px;border-radius:999px;font-size:14px;backdrop-filter:blur(8px);animation:floatIn 0.8s 0.1s both}
+.hero h1{margin-top:24px;font-size:clamp(48px,9vw,128px);font-weight:900;text-shadow:0 4px 30px rgba(0,0,0,.6);animation:glowPulse 2s infinite, floatIn 0.8s 0.3s both}
+.hero-actions{margin-top:40px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;animation:bounceIn 0.8s 0.5s both}
+.btn{background:linear-gradient(135deg,#7ed957,#5cb838);color:var(--primary-fg);border:none;padding:14px 36px;border-radius:50px;font-family:inherit;font-weight:900;font-size:18px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left 0.5s}
+.btn:hover::before{left:100%}
+.btn:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 15px 35px rgba(126,217,87,.5)}
+.menu{position:relative;background:linear-gradient(180deg,#071a2e 0%,#0a2744 50%,#071a2e 100%);padding:96px 24px;overflow:hidden}
+.menu h2{text-align:center;font-size:clamp(32px,5vw,48px);font-weight:900;margin-bottom:20px;animation:fadeInUpShake 0.6s both}
+.grid{position:relative;z-index:1;max-width:1100px;margin:64px auto 0;display:grid;gap:28px;grid-template-columns:repeat(4,1fr)}
+.dish{text-align:center;cursor:pointer;animation:floatIn 0.6s forwards;opacity:0}
+.dish:nth-child(1){animation-delay:0.1s}
+.dish:nth-child(2){animation-delay:0.25s}
+.dish:nth-child(3){animation-delay:0.4s}
+.dish:nth-child(4){animation-delay:0.55s}
+.dish .img-wrap{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.1);transition:all 0.5s cubic-bezier(0.2,0.9,0.4,1.2);position:relative}
+.dish:hover .img-wrap{transform:translateY(-15px) scale(1.05) rotate(2deg);box-shadow:0 25px 45px rgba(0,0,0,.3)}
+.dish img{aspect-ratio:1/1;width:100%;object-fit:cover;transition:transform 0.5s}
+.dish:hover img{transform:scale(1.1)}
+.dish-label{position:absolute;bottom:0;left:0;right:0;padding:48px 14px 16px;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.5) 55%,transparent 100%);font-weight:900;font-size:20px;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none;transition:all 0.3s}
+.dish-label .label-en{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,.5);direction:ltr}
+.dish-clickable .dish-hint{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(135deg,#7ed957,#5cb838);color:var(--primary-fg);font-size:14px;font-weight:900;padding:14px;text-align:center;opacity:0;transform:translateY(20px);transition:all 0.4s;pointer-events:none}
+.dish-clickable:hover .dish-hint{opacity:1;transform:translateY(0)}
+.dish-clickable:hover .dish-label{opacity:0;transform:translateY(10px)}
+.about,.contact{padding:96px 24px;text-align:center}
+.about{background:var(--bg)}
+.about-inner,.contact-inner{max-width:720px;margin:0 auto}
+.about h2,.contact h2{font-size:clamp(28px,4vw,42px);font-weight:900;margin-bottom:24px;position:relative;display:inline-block}
+.about h2::after,.contact h2::after{content:"";position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:60px;height:3px;background:linear-gradient(90deg,#7ed957,#fcd34d);border-radius:3px;animation:glowPulse 2s infinite}
+.about p{font-size:18px;line-height:1.8;color:var(--muted)}
+.contact{background:linear-gradient(135deg,#0f1620,#1a2230)}
+.contact-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1000px;margin:0 auto}
+.contact-card{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:20px;padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:16px;transition:all 0.4s;opacity:0;transform:translateY(40px)}
+.contact-card.animated{animation:floatIn 0.6s forwards}
+.contact-card:nth-child(1).animated{animation-delay:0.1s}
+.contact-card:nth-child(2).animated{animation-delay:0.2s}
+.contact-card:nth-child(3).animated{animation-delay:0.3s}
+.contact-card:nth-child(4).animated{animation-delay:0.4s}
+.contact-card:hover{transform:translateY(-12px) scale(1.02);border-color:var(--primary);background:rgba(126,217,87,.12);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.contact-card svg{width:48px;height:48px;fill:var(--primary);transition:all 0.3s}
+.contact-card:hover svg{transform:scale(1.15) rotate(10deg);filter:drop-shadow(0 0 8px #7ed957)}
+footer{border-top:1px solid var(--border);padding:32px 24px;background:var(--bg);animation:slideInRight 0.8s 0.6s both}
+.footer-inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-socials{display:flex;gap:16px}
+.footer-socials a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--border);transition:all 0.3s}
+.footer-socials a:hover{background:var(--primary);border-color:var(--primary);transform:translateY(-8px) rotate(360deg)}
+.footer-socials a svg{width:20px;height:20px;fill:var(--fg)}
+.cart-icon-container{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);padding:8px 14px;border-radius:40px;border:1px solid var(--border);cursor:pointer;transition:all 0.3s}
+.cart-icon-container:hover{background:rgba(126,217,87,.2);transform:scale(1.08);animation:glowPulse 1s}
+.cart-count{background:#e74c3c;color:#fff;font-weight:900;font-size:13px;border-radius:30px;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.lang-toggle{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:8px 16px;border-radius:40px;border:1px solid var(--border);cursor:pointer;font-size:13px;font-weight:700;color:var(--card);transition:all 0.3s;user-select:none;white-space:nowrap}
+.lang-toggle:hover{background:rgba(252,211,77,.2);border-color:var(--card);transform:scale(1.05) rotate(-3deg)}
+.cart-sidebar{position:fixed;top:0;left:0;width:420px;max-width:90vw;height:100vh;background:#0b1321;z-index:10000;transform:translateX(-100%);transition:transform 0.5s cubic-bezier(0.2,0.9,0.4,1.2);display:flex;flex-direction:column;border-left:3px solid var(--primary)}
+.cart-sidebar.open{transform:translateX(0)}
+.cart-header{padding:24px 20px;background:#07111f;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+.cart-items-list{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+.cart-item{background:rgba(255,255,255,.05);border-radius:16px;padding:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;animation:slideInRight 0.3s ease}
+.cart-remove{background:rgba(231,76,60,.2);border:none;color:#e74c3c;padding:6px 10px;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700;transition:all 0.2s}
+.cart-remove:hover{background:#e74c3c;color:#fff;transform:scale(1.05)}
+.cart-total{padding:20px;border-top:1px solid var(--border);background:#07111f}
+.total-row{display:flex;justify-content:space-between;font-size:24px;font-weight:900;margin-bottom:24px}
+.checkout-btn{width:100%;background:linear-gradient(135deg,#7ed957,#5cb838);color:var(--primary-fg);font-weight:900;font-size:18px;padding:14px;border:none;border-radius:40px;cursor:pointer;font-family:inherit;transition:all 0.3s;position:relative;overflow:hidden}
+.checkout-btn:hover{transform:scale(1.03);box-shadow:0 5px 25px rgba(126,217,87,.5)}
+.toast-msg{position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#2ecc71,#27ae60);color:#fff;font-weight:bold;padding:14px 28px;border-radius:50px;z-index:10001;opacity:0;transform:translateY(30px) scale(0.8);transition:all 0.3s;pointer-events:none;font-family:inherit}
+.toast-msg.show{opacity:1;transform:translateY(0) scale(1)}
+.menu-modal-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.9);backdrop-filter:blur(15px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:all 0.4s}
+.menu-modal-overlay.active{opacity:1;visibility:visible}
+.menu-modal{background:linear-gradient(175deg,#091428 0%,#0d1f3c 40%,#091428 100%);border:2px solid rgba(252,211,77,.2);border-radius:30px;width:100%;max-width:900px;max-height:90vh;overflow-y:auto;transform:translateY(80px) scale(0.9) rotate(-2deg);transition:all 0.6s cubic-bezier(0.2,0.9,0.4,1.3);scrollbar-width:thin;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.menu-modal-overlay.active .menu-modal{transform:translateY(0) scale(1) rotate(0)}
+.modal-close{position:sticky;top:0;float:left;margin:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer;z-index:10;transition:all 0.3s}
+.modal-close:hover{background:#e74c3c;transform:rotate(180deg) scale(1.1)}
+.modal-inner{padding:8px 28px 36px;animation:floatIn 0.5s}
+.modal-brand{text-align:center;font-size:11px;font-weight:700;letter-spacing:4px;color:rgba(252,211,77,.5)}
+.modal-title{text-align:center;font-size:clamp(26px,6vw,38px);font-weight:900;margin-bottom:6px;background:linear-gradient(135deg,#fcd34d,#7ed957);-webkit-background-clip:text;background-clip:text;color:transparent;animation:shakeGlow 0.5s}
+.modal-title-line{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px}
+.modal-title-line span{height:2px;width:60px;background:linear-gradient(90deg,transparent,var(--card),transparent)}
+.tray-card,.grill-card,.soup-card,.pasta-card,.bag-card{background:rgba(255,255,255,.04);border:1px solid rgba(252,211,77,.12);border-radius:20px;padding:20px;margin-bottom:24px;transition:all 0.4s;animation:slideInRight 0.5s ease backwards}
+.tray-card:hover,.grill-card:hover,.soup-card:hover,.pasta-card:hover,.bag-card:hover{background:rgba(255,255,255,.1);border-color:rgba(252,211,77,.4);transform:translateY(-8px) scale(1.01);box-shadow:0 15px 30px rgba(0,0,0,.3)}
+.tray-header,.grill-header,.soup-header,.pasta-header,.bag-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.tray-name,.grill-name,.soup-name,.pasta-name,.bag-name{font-size:20px;font-weight:900}
+.tray-price-tag,.grill-price-tag,.soup-price-tag,.pasta-price-tag,.bag-price{background:linear-gradient(135deg,#fcd34d,#f5b81b);color:var(--card-fg);font-size:18px;font-weight:900;padding:6px 20px;border-radius:40px;transition:all 0.3s}
+.tray-card:hover .tray-price-tag,.grill-card:hover .grill-price-tag{transform:scale(1.08);box-shadow:0 0 15px rgba(252,211,77,.5)}
+.add-item-btn,.add-to-cart-bag{background:linear-gradient(135deg,#7ed957,#5cb838);border:none;color:#0f1620;font-weight:800;padding:12px 20px;border-radius:40px;cursor:pointer;margin-top:12px;width:100%;font-size:15px;font-family:inherit;transition:all 0.3s;position:relative;overflow:hidden}
+.add-item-btn::before,.add-to-cart-bag::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transition:left 0.4s}
+.add-item-btn:hover::before,.add-to-cart-bag:hover::before{left:100%}
+.add-item-btn:hover,.add-to-cart-bag:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 20px rgba(126,217,87,.4)}
+.tray-people{display:inline-block;background:#fcd34d;color:#1a2230;font-size:14px;font-weight:800;padding:6px 18px;border-radius:40px;margin:8px 0 12px}
+.tray-items{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tray-item-tag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-size:13px;padding:5px 14px;border-radius:30px;transition:all 0.2s}
+.tray-item-tag:hover{background:rgba(126,217,87,.3);transform:translateY(-2px);border-color:#7ed957}
+.bag-category{margin-bottom:32px}
+.bag-category h3{font-size:22px;font-weight:900;color:var(--card);margin-bottom:16px;border-right:4px solid var(--card);padding-right:16px;animation:slideInLeft 0.5s ease}
+.options-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}
+.option-group{flex:1;min-width:130px}
+.option-group label{display:block;font-size:12px;color:var(--card);margin-bottom:6px;font-weight:700}
+.heat-options,.sauce-options,.extras-options{display:flex;flex-wrap:wrap;gap:8px}
+.heat-btn,.sauce-btn,.extra-btn{background:rgba(255,255,255,.08);border:1px solid var(--border);padding:6px 14px;border-radius:30px;cursor:pointer;font-size:12px;transition:all 0.2s;font-family:inherit}
+.heat-btn:hover,.sauce-btn:hover,.extra-btn:hover{background:rgba(126,217,87,.3);transform:translateY(-2px)}
+.heat-btn.active,.sauce-btn.active,.extra-btn.active{background:var(--primary);color:var(--primary-fg);border-color:var(--primary);box-shadow:0 0 10px rgba(126,217,87,.5)}
+.add-to-cart-bag-simple{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;padding:14px 24px;border:none;border-radius:14px;font-family:"Tajawal",system-ui,sans-serif;font-size:16px;font-weight:900;cursor:pointer;overflow:hidden;z-index:1;color:#0f1620;background:linear-gradient(135deg,#7ed957 0%,#5cb838 50%,#7ed957 100%);background-size:200% 200%;animation:particleGlow 3s ease infinite, glowPulse 2s infinite;box-shadow:0 4px 15px rgba(126,217,87,.5);transition:all 0.3s}
+.add-to-cart-bag-simple::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.4) 25%,rgba(255,255,255,.6) 50%,rgba(255,255,255,.4) 75%,transparent 100%);z-index:-1}
+.add-to-cart-bag-simple:hover::before{animation:glide 0.6s ease forwards}
+.add-to-cart-bag-simple:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 10px 30px rgba(126,217,87,.7)}
+.add-to-cart-bag-simple[data-wa="true"]{background:linear-gradient(135deg,#25D366 0%,#128C7E 50%,#25D366 100%);background-size:200% 200%;color:#fff}
+@keyframes glide{to{left:100%}}
+.add-to-cart-bag-simple.added{animation:pop 0.5s ease;background:linear-gradient(135deg,#2ecc71,#27ae60)!important}
+@keyframes pop{0%{transform:scale(1)}30%{transform:scale(1.1)}60%{transform:scale(0.95)}100%{transform:scale(1)}}
+.extras-group{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.extras-title{font-size:13px;color:var(--card);margin-bottom:8px;font-weight:700}
+.bag-desc{background:rgba(255,255,255,.06);padding:8px 12px;border-radius:12px;margin-bottom:16px;font-size:13px;color:var(--muted)}
+html[dir="ltr"] .bag-category h3{border-right:none;border-left:4px solid var(--card);padding-right:0;padding-left:16px}
+html[dir="ltr"] .cart-sidebar{left:auto;right:0;transform:translateX(100%);border-left:none;border-right:3px solid var(--primary)}
+html[dir="ltr"] .cart-sidebar.open{transform:translateX(0)}
+html[dir="ltr"] .modal-close{float:right}
+html[dir="ltr"] .label-en{display:none}
+html[dir="ltr"] .toast-msg{right:auto;left:30px}
+@media(max-width:768px){
+.nav-links{display:none}.grid{grid-template-columns:repeat(2,1fr)}.contact-cards{grid-template-columns:repeat(2,1fr)}
+.cart-sidebar{width:100%}.options-row{flex-direction:column}.nav{padding:16px 20px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<video id="heroVideo" src="menu-bg.mp4" autoplay muted playsinline></video>
+<header class="nav">
+<nav class="nav-links">
+<a href="#" class="active" data-tr="nav_home">الرئيسية</a>
+<a href="#menuSection" data-tr="nav_menu">القائمة</a>
+<a href="#about" data-tr="nav_about">من نحن</a>
+<a href="#contact" data-tr="nav_contact">اتصل بنا</a>
+</nav>
+<div class="logo-image"><img src="logo-shrimp-pirates.png" alt="SHRIMP PIRATES"></div>
+<div style="display:flex;align-items:center;gap:10px">
+<div class="lang-toggle" id="langToggle"><span class="lang-icon">🌐</span><span id="langLabel">EN</span></div>
+<div class="cart-icon-container" id="cartIcon"><svg viewBox="0 0 24 24" width="26" height="26" fill="#7ed957"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg><span class="cart-count" id="cartCount">0</span></div>
+</div>
+</header>
+<div class="hero-content">
+<span class="badge" data-tr="hero_badge">لمحبي المأكولات البحرية من جميع الأعمار</span>
+<h1 data-tr="hero_title">من أعماق البحر</h1>
+<div class="hero-actions">
+<button class="btn" id="scrollToMenuBtn" data-tr="hero_btn">تفقد القائمة</button>
+<a href="#about" style="color:#7ed957;font-weight:700" data-tr="hero_link">من نحن ←</a>
+</div>
+</div>
+</section>
+
+<section class="menu" id="menuSection">
+<h2 data-tr="menu_title">قائمة الطعام</h2>
+<div class="grid">
+<div class="dish dish-clickable" id="openTraysBtn"><div class="img-wrap"><img src="dish-3.jpg" alt="صواني"><span class="dish-label"><span data-tr="dish_trays">صواني</span><span class="label-en">TRAYS</span></span><span class="dish-hint" data-tr="dish_trays_hint">✨ اضغط لعرض الصواني ✨</span></div></div>
+<div class="dish dish-clickable" id="openBagsBtn"><div class="img-wrap"><img src="dish-2.jpg" alt="اكياس جمبري"><span class="dish-label"><span data-tr="dish_bags">أكياس جمبري</span><span class="label-en">SHRIMP BAGS</span></span><span class="dish-hint" data-tr="dish_bags_hint">✨ اضغط لعرض الأكياس ✨</span></div></div>
+<div class="dish dish-clickable" id="openGrilledFriedBtn"><div class="img-wrap"><img src="dish-1.jpg" alt="المقلي والمشوي"><span class="dish-label"><span data-tr="dish_grilled_fried">مشاوي ومقليات</span><span class="label-en">GRILLED & FRIED</span></span><span class="dish-hint" data-tr="dish_grilled_hint">✨ اضغط للعرض ✨</span></div></div>
+<div class="dish dish-clickable" id="openSoupsPastaBtn"><div class="img-wrap"><img src="dish-4.jpg" alt="شوربات ومكرونات"><span class="dish-label"><span data-tr="dish_soup_pasta">شوربات ومكرونات</span><span class="label-en">SOUPS & PASTA</span></span><span class="dish-hint" data-tr="dish_soup_hint">✨ اضغط للعرض ✨</span></div></div>
+</div>
+</section>
+
+<section id="about" class="about"><div class="about-inner"><h2 data-tr="about_title">من نحن</h2><p data-tr="about_text">في شرمب بيرتس (SHRIMP PIRATES) نقدم لكم أشهى المأكولات البحرية الطازجة بنكهات مميزة من جميع أنحاء العالم. جودة عالية، أسعار مناسبة، وأجواء بحرية فريدة. ⚓🏴‍☠️</p></div></section>
+
+<section id="contact" class="contact"><div class="contact-inner"><h2 data-tr="contact_title">تواصل معنا</h2><div class="contact-cards">
+<a href="https://wa.me/201010505747" target="_blank" class="contact-card"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><div><h3 data-tr="c_wa_t">واتساب</h3><p data-tr="c_wa_d">اطلب مباشرة</p><span style="color:#7ed957">📱 تواصل الآن →</span></div></a>
+<a href="tel:0403312740" class="contact-card"><svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99-.99z"/></svg><div><h3 data-tr="c_ph_t">اتصل بنا</h3><p data-tr="c_ph_d">رقم الأرضي</p><span style="color:#7ed957">0403312740</span></div></a>
+<a href="https://www.facebook.com/share/1CcLUUDTMj/" target="_blank" class="contact-card"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><div><h3 data-tr="c_fb_t">فيسبوك</h3><p data-tr="c_fb_d">تابعنا</p><span style="color:#7ed957">📘 زرنا →</span></div></a>
+<a href="https://www.instagram.com/shrimp_pirates" target="_blank" class="contact-card"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm4.5 7a1 1 0 100-2 1 1 0 000 2zM12 8.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7zm0-2.5a6 6 0 100 12 6 6 0 000-12z"/></svg><div><h3 data-tr="c_ig_t">انستجرام</h3><p data-tr="c_ig_d">شوف أحدث الطلبات</p><span style="color:#7ed957">📸 تابعنا →</span></div></a>
+</div></div></section>
+
+<footer><div class="footer-inner"><div class="footer-right"><span class="footer-copy" data-tr="footer_copy">© 2026 SHRIMP PIRATES — جميع الحقوق محفوظة</span><a href="tel:0403312740" style="color:#7ed957">📞 0403312740</a></div><div class="footer-socials"><a href="https://wa.me/201010505747"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="https://www.facebook.com/share/1CcLUUDTMj/"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/shrimp_pirates"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm4.5 7a1 1 0 100-2 1 1 0 000 2zM12 8.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7zm0-2.5a6 6 0 100 12 6 6 0 000-12z"/></svg></a></div></div></footer>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar"><div class="cart-header"><h3 data-tr="cart_title">🛒 سلة الطلبات</h3><button id="closeCartBtn" style="background:none;border:none;color:#fff;font-size:28px;cursor:pointer">&times;</button></div><div class="cart-items-list" id="cartItemsList"><div class="empty-cart-msg" data-tr="cart_empty">السلة فارغة</div></div><div class="cart-total"><div class="total-row"><span data-tr="cart_total">الإجمالي:</span><span id="cartTotalPrice">0 ج.م</span></div><button class="checkout-btn" id="checkoutBtn" data-tr="cart_checkout">تأكيد الطلب عبر واتساب 📲</button></div></div>
+<div class="toast-msg" id="toastMsg">✨ تمت الإضافة</div>
+
+<!-- MODAL TRAYS (كامل) -->
+<div class="menu-modal-overlay" id="traysModal"><div class="menu-modal"><button class="modal-close" id="closeTraysModal">&times;</button><div class="modal-inner">
+<p class="modal-brand">☠ Shrimp Pirates ☠</p>
+<h2 class="modal-title" data-tr="modal_trays">الصواني</h2>
+<div class="modal-title-line"><span></span><svg width="18" viewBox="0 0 24 24" fill="#fcd34d"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span></span></div>
+<div class="tray-card" data-name-ar="صنيه البركه" data-name-en="Al-Baraka Tray" data-price="395"><div class="tray-header"><span class="tray-name" data-tr="t1n">🍽️ صنيه البركه</span><span class="tray-price-tag">395 ج.م</span></div><div><span class="tray-people" data-tr="t1p">👥 تكفي من فرد ل فردين</span></div><div class="tray-items"><span class="tray-item-tag" data-tr="tg1">🍤 4 قطع جمبري باتر فلاي</span><span class="tray-item-tag" data-tr="tg2">🍤 4 قطع جمبري مقلي راس وديل</span><span class="tray-item-tag" data-tr="tg3">🐟 4 قطع فيلي مقلي</span><span class="tray-item-tag" data-tr="tg4">🐚 3 بلح بحر</span><span class="tray-item-tag" data-tr="tg_rice">🍚 فرشه رز صياديه</span><span class="tray-item-tag" data-tr="tg_salad1">🥗 1 سلطه</span><span class="tray-item-tag" data-tr="tg_sauce2">🥫 2 صوص</span></div><button class="add-item-btn add-tray-to-cart" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="tray-card" data-name-ar="صنيه سفره رمضان" data-name-en="Ramadan Sofra Tray" data-price="1300"><div class="tray-header"><span class="tray-name" data-tr="t2n">🍽️ صنيه سفره رمضان</span><span class="tray-price-tag">1300 ج.م</span></div><div><span class="tray-people" data-tr="t2p">👥 تكفي من 3 ل 4 افراد</span></div><div class="tray-items"><span class="tray-item-tag" data-tr="tg_qbf">🍤 ربع جمبري باترفلاي</span><span class="tray-item-tag" data-tr="tg_qgr">🍤 ربع جمبري مشوي خلطه</span><span class="tray-item-tag" data-tr="tg_qfr">🍤 ربع جمبري مقلي راس وديل</span><span class="tray-item-tag" data-tr="tg_qcr">🐟 ربع سمك فيليه كريسبي</span><span class="tray-item-tag" data-tr="tg_qcb">🦀 ربع كابوريا مشوي خلطه</span><span class="tray-item-tag" data-tr="tg_salad4">🥗 4 سلطه خضراء</span><span class="tray-item-tag" data-tr="tg_sauce4">🥫 4 صوص</span><span class="tray-item-tag" data-tr="tg_rice">🍚 فرشه رز صياديه</span></div><button class="add-item-btn add-tray-to-cart" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="tray-card" data-name-ar="صنيه الفانوس" data-name-en="Al-Fanoos Tray" data-price="695"><div class="tray-header"><span class="tray-name" data-tr="t3n">🍽️ صنيه الفانوس</span><span class="tray-price-tag">695 ج.م</span></div><div><span class="tray-people" data-tr="t1p">👥 تكفي من فرد ل فردين</span></div><div class="tray-items"><span class="tray-item-tag" data-tr="tg_6bf">🍤 6 جمبري باترفلاي</span><span class="tray-item-tag" data-tr="tg_2cb">🦀 2 قطع كابوريا خلطه</span><span class="tray-item-tag" data-tr="tg_6fr">🍤 6 جمبري مقلي راس وديل</span><span class="tray-item-tag" data-tr="tg_4cr">🐟 4 قطع فيليه كريسبي</span><span class="tray-item-tag" data-tr="tg_4cl">🐚 4 قطع بلح بحر</span><span class="tray-item-tag" data-tr="tg_salad2">🥗 2 سلطه خضراء</span><span class="tray-item-tag" data-tr="tg_sauce4">🥫 4 صوص</span><span class="tray-item-tag" data-tr="tg_rice">🍚 فرشه رز صياديه</span></div><button class="add-item-btn add-tray-to-cart" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="tray-card" data-name-ar="صنيه البحار" data-name-en="Al-Bahar Tray" data-price="950"><div class="tray-header"><span class="tray-name" data-tr="t4n">🍽️ صنيه البحار</span><span class="tray-price-tag">950 ج.م</span></div><div><span class="tray-people" data-tr="t4p">👥 تكفي من فردين ل 3 افراد</span></div><div class="tray-items"><span class="tray-item-tag" data-tr="tg_qbf">🍤 ربع جمبري باترفلاي</span><span class="tray-item-tag" data-tr="tg_qcb">🦀 ربع كابوريا خلطه</span><span class="tray-item-tag" data-tr="tg_qfr">🍤 ربع جمبري مقلي راس وديل</span><span class="tray-item-tag" data-tr="tg_qcr">🐟 ربع سمك فيليه كريسبي</span><span class="tray-item-tag" data-tr="tg_qcl">🐚 ربع بلح بحر</span><span class="tray-item-tag" data-tr="tg_salad3">🥗 3 سلطه خضراء</span><span class="tray-item-tag" data-tr="tg_sauce4">🥫 4 صوص</span><span class="tray-item-tag" data-tr="tg_rice">🍚 فرشه رز صياديه</span></div><button class="add-item-btn add-tray-to-cart" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="tray-card" data-name-ar="صنيه اللمه" data-name-en="Al-Lamma Tray" data-price="1750"><div class="tray-header"><span class="tray-name" data-tr="t5n">🍽️ صنيه اللمه</span><span class="tray-price-tag">1750 ج.م</span></div><div><span class="tray-people" data-tr="t2p">👥 تكفي من 3 ل 4 افراد</span></div><div class="tray-items"><span class="tray-item-tag" data-tr="tg_hbf">🍤 نص جمبري باترفلاي</span><span class="tray-item-tag" data-tr="tg_cjb">🍤 كيس جمبري كيجين</span><span class="tray-item-tag" data-tr="tg_hfr">🍤 نص جمبري مقلي راس وديل</span><span class="tray-item-tag" data-tr="tg_hcr">🐟 نص سمك فيليه كريسبي</span><span class="tray-item-tag" data-tr="tg_salad4">🥗 4 سلطه خضراء</span><span class="tray-item-tag" data-tr="tg_sauce4">🥫 4 صوص</span><span class="tray-item-tag" data-tr="tg_rice">🍚 فرشه رز صياديه</span></div><button class="add-item-btn add-tray-to-cart" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="tray-card" data-name-ar="صنيه مدفع رمضان" data-name-en="Ramadan Madfaa Tray" data-price="1750"><div class="tray-header"><span class="tray-name" data-tr="t6n">🍽️ صنيه مدفع رمضان</span><span class="tray-price-tag">1750 ج.م</span></div><div><span class="tray-people" data-tr="t6p">👥 تكفي من 4 ل 5 افراد</span></div><div class="tray-items"><span class="tray-item-tag" data-tr="tg_hbf">🍤 نص جمبري باترفلاي</span><span class="tray-item-tag" data-tr="tg_hgr">🍤 نصف جمبري مشوي خلطه</span><span class="tray-item-tag" data-tr="tg_hfr">🍤 نص جمبري مقلي راس وديل</span><span class="tray-item-tag" data-tr="tg_hcr">🐟 نص سمك فيليه كريسبي</span><span class="tray-item-tag" data-tr="tg_qoy">🐚 ربع محار البحر بالخلطه</span><span class="tray-item-tag" data-tr="tg_salad5">🥗 5 سلطه خضراء</span><span class="tray-item-tag" data-tr="tg_sauce6">🥫 6 صوص</span><span class="tray-item-tag" data-tr="tg_rice">🍚 فرشه رز صياديه</span></div><button class="add-item-btn add-tray-to-cart" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="tray-card" data-name-ar="صنيه قراصنه رمضان" data-name-en="Ramadan Pirates Tray" data-price="4600"><div class="tray-header"><span class="tray-name" data-tr="t7n">🍽️ صنيه قراصنه رمضان</span><span class="tray-price-tag">4600 ج.م</span></div><div><span class="tray-people" data-tr="t6p">👥 تكفي من 4 ل 5 افراد</span></div><div class="tray-items"><span class="tray-item-tag" data-tr="tg_kbf">🍤 كيلو جمبري باترفلاي</span><span class="tray-item-tag" data-tr="tg_kgr">🍤 كيلو جمبري مشوي خلطه</span><span class="tray-item-tag" data-tr="tg_kfr">🍤 كيلو جمبري مقلي راس وديل</span><span class="tray-item-tag" data-tr="tg_hcr">🐟 نص سمك فيليه كريسبي</span><span class="tray-item-tag" data-tr="tg_hoy">🐚 نص محار البحر بالخلطه</span><span class="tray-item-tag" data-tr="tg_kcb">🦀 كيلو كابوريا مشوي بالخلطه</span><span class="tray-item-tag" data-tr="tg_salad10">🥗 10 سلطه خضراء</span><span class="tray-item-tag" data-tr="tg_sauce10">🥫 10 صوص</span><span class="tray-item-tag" data-tr="tg_rice">🍚 فرشه رز صياديه</span></div><button class="add-item-btn add-tray-to-cart" data-tr="btn_add">➕ أضف للسلة</button></div>
+</div></div></div>
+
+<!-- MODAL BAGS (كامل) -->
+<div class="menu-modal-overlay" id="bagsModal"><div class="menu-modal"><button class="modal-close" id="closeBagsModal">&times;</button><div class="modal-inner">
+<p class="modal-brand">☠ Shrimp Pirates ☠</p>
+<h2 class="modal-title" data-tr="modal_bags">🍤 أكياس الجمبري</h2>
+<div class="modal-title-line"><span></span><svg width="18" viewBox="0 0 24 24" fill="#fcd34d"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span></span></div>
+<div class="bag-category"><h3 data-tr="cat_small">🍤 جمبري حجم صغير</h3>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bag10">10 قطع مع الأرز</span><span class="bag-price">295 ج.م</span></div><div class="bag-desc" data-tr="ds10">📦 10 قطع جمبري حجم صغير + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="sml10"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="sml10"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><div class="option-group"><label data-tr="lbl_extras">➕ إضافات</label><div class="extras-options" data-bag="sml10"><span class="extra-btn" data-extra-ar="سويت كورن" data-extra-en="Sweet Corn" data-price="35" data-tr="e_corn">سويت كورن +35</span><span class="extra-btn" data-extra-ar="اسباجتي" data-extra-en="Spaghetti" data-price="35" data-tr="e_pas">اسباجتي +35</span></div></div><button class="add-to-cart-bag" data-name-ar="جمبري صغير 10 قطع" data-name-en="Small Shrimp 10pcs" data-base-price="295" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bag15">15 قطعة مع الأرز</span><span class="bag-price">350 ج.م</span></div><div class="bag-desc" data-tr="ds15">📦 15 قطعة جمبري حجم صغير + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="sml15"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="sml15"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><div class="option-group"><label data-tr="lbl_extras">➕ إضافات</label><div class="extras-options" data-bag="sml15"><span class="extra-btn" data-extra-ar="سويت كورن" data-extra-en="Sweet Corn" data-price="35" data-tr="e_corn">سويت كورن +35</span><span class="extra-btn" data-extra-ar="اسباجتي" data-extra-en="Spaghetti" data-price="35" data-tr="e_pas">اسباجتي +35</span></div></div><button class="add-to-cart-bag" data-name-ar="جمبري صغير 15 قطعة" data-name-en="Small Shrimp 15pcs" data-base-price="350" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bag25">25 قطعة مع الأرز</span><span class="bag-price">500 ج.م</span></div><div class="bag-desc" data-tr="ds25">📦 25 قطعة جمبري حجم صغير + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="sml25"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="sml25"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><div class="option-group"><label data-tr="lbl_extras">➕ إضافات</label><div class="extras-options" data-bag="sml25"><span class="extra-btn" data-extra-ar="سويت كورن" data-extra-en="Sweet Corn" data-price="35" data-tr="e_corn">سويت كورن +35</span><span class="extra-btn" data-extra-ar="اسباجتي" data-extra-en="Spaghetti" data-price="35" data-tr="e_pas">اسباجتي +35</span></div></div><button class="add-to-cart-bag" data-name-ar="جمبري صغير 25 قطعة" data-name-en="Small Shrimp 25pcs" data-base-price="500" data-tr="btn_add">➕ أضف للسلة</button></div>
+</div>
+<div class="bag-category"><h3 data-tr="cat_med">🍤 جمبري حجم وسط</h3>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bag10">10 قطع مع الأرز</span><span class="bag-price">345 ج.م</span></div><div class="bag-desc" data-tr="dm10">📦 10 قطع جمبري حجم وسط + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="med10"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="med10"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><div class="option-group"><label data-tr="lbl_extras">➕ إضافات</label><div class="extras-options" data-bag="med10"><span class="extra-btn" data-extra-ar="سويت كورن" data-extra-en="Sweet Corn" data-price="35" data-tr="e_corn">سويت كورن +35</span><span class="extra-btn" data-extra-ar="اسباجتي" data-extra-en="Spaghetti" data-price="35" data-tr="e_pas">اسباجتي +35</span></div></div><button class="add-to-cart-bag" data-name-ar="جمبري وسط 10 قطع" data-name-en="Medium Shrimp 10pcs" data-base-price="345" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bag15">15 قطعة مع الأرز</span><span class="bag-price">445 ج.م</span></div><div class="bag-desc" data-tr="dm15">📦 15 قطعة جمبري حجم وسط + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="med15"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="med15"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><div class="option-group"><label data-tr="lbl_extras">➕ إضافات</label><div class="extras-options" data-bag="med15"><span class="extra-btn" data-extra-ar="سويت كورن" data-extra-en="Sweet Corn" data-price="35" data-tr="e_corn">سويت كورن +35</span><span class="extra-btn" data-extra-ar="اسباجتي" data-extra-en="Spaghetti" data-price="35" data-tr="e_pas">اسباجتي +35</span></div></div><button class="add-to-cart-bag" data-name-ar="جمبري وسط 15 قطعة" data-name-en="Medium Shrimp 15pcs" data-base-price="445" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bag25">25 قطعة مع الأرز</span><span class="bag-price">600 ج.م</span></div><div class="bag-desc" data-tr="dm25">📦 25 قطع جمبري حجم وسط + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="med25"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="med25"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><div class="option-group"><label data-tr="lbl_extras">➕ إضافات</label><div class="extras-options" data-bag="med25"><span class="extra-btn" data-extra-ar="سويت كورن" data-extra-en="Sweet Corn" data-price="35" data-tr="e_corn">سويت كورن +35</span><span class="extra-btn" data-extra-ar="اسباجتي" data-extra-en="Spaghetti" data-price="35" data-tr="e_pas">اسباجتي +35</span></div></div><button class="add-to-cart-bag" data-name-ar="جمبري وسط 25 قطعة" data-name-en="Medium Shrimp 25pcs" data-base-price="600" data-tr="btn_add">➕ أضف للسلة</button></div>
+</div>
+<div class="bag-category"><h3 data-tr="cat_large">🍤 جمبري حجم كبير</h3>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bag10">10 قطع مع الأرز</span><span class="bag-price">450 ج.م</span></div><div class="bag-desc" data-tr="dl10">📦 10 قطع جمبري حجم كبير + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="lrg10"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="lrg10"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><div class="option-group"><label data-tr="lbl_extras">➕ إضافات</label><div class="extras-options" data-bag="lrg10"><span class="extra-btn" data-extra-ar="سويت كورن" data-extra-en="Sweet Corn" data-price="35" data-tr="e_corn">سويت كورن +35</span><span class="extra-btn" data-extra-ar="اسباجتي" data-extra-en="Spaghetti" data-price="35" data-tr="e_pas">اسباجتي +35</span></div></div><button class="add-to-cart-bag" data-name-ar="جمبري كبير 10 قطع" data-name-en="Large Shrimp 10pcs" data-base-price="450" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bag15">15 قطعة مع الأرز</span><span class="bag-price">650 ج.م</span></div><div class="bag-desc" data-tr="dl15">📦 15 قطع جمبري حجم كبير + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="lrg15"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="lrg15"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><div class="option-group"><label data-tr="lbl_extras">➕ إضافات</label><div class="extras-options" data-bag="lrg15"><span class="extra-btn" data-extra-ar="سويت كورن" data-extra-en="Sweet Corn" data-price="35" data-tr="e_corn">سويت كورن +35</span><span class="extra-btn" data-extra-ar="اسباجتي" data-extra-en="Spaghetti" data-price="35" data-tr="e_pas">اسباجتي +35</span></div></div><button class="add-to-cart-bag" data-name-ar="جمبري كبير 15 قطعة" data-name-en="Large Shrimp 15pcs" data-base-price="650" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bag25">25 قطعة مع الأرز</span><span class="bag-price">1200 ج.م</span></div><div class="bag-desc" data-tr="dl25">📦 25 قطعة جمبري حجم كبير + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="lrg25"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="lrg25"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><div class="option-group"><label data-tr="lbl_extras">➕ إضافات</label><div class="extras-options" data-bag="lrg25"><span class="extra-btn" data-extra-ar="سويت كورن" data-extra-en="Sweet Corn" data-price="35" data-tr="e_corn">سويت كورن +35</span><span class="extra-btn" data-extra-ar="اسباجتي" data-extra-en="Spaghetti" data-price="35" data-tr="e_pas">اسباجتي +35</span></div></div><button class="add-to-cart-bag" data-name-ar="جمبري كبير 25 قطعة" data-name-en="Large Shrimp 25pcs" data-base-price="1200" data-tr="btn_add">➕ أضف للسلة</button></div>
+</div>
+<div class="bag-category"><h3 data-tr="cat_mix">🦐 أكياس ميكس (جمبري - كابوريا - محار)</h3>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="mxs_n">كيس ميكس صغير</span><span class="bag-price">550 ج.م</span></div><div class="bag-desc" data-tr="mxs_d">📦 نص كيلو ميكس سي فود + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="mixS"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="mixS"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><button class="add-to-cart-bag-simple" data-name-ar="كيس ميكس صغير" data-name-en="Small Mix Bag" data-price="550" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="mxm_n">كيس ميكس وسط</span><span class="bag-price">850 ج.م</span></div><div class="bag-desc" data-tr="mxm_d">📦 كيلو ميكس سي فود + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="mixM"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="mixM"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><button class="add-to-cart-bag-simple" data-name-ar="كيس ميكس وسط" data-name-en="Medium Mix Bag" data-price="850" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="mxl_n">كيس ميكس كبير</span><span class="bag-price">1500 ج.م</span></div><div class="bag-desc" data-tr="mxl_d">📦 كيلو ونصف ميكس سي فود + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="mixL"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="mixL"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><button class="add-to-cart-bag-simple" data-name-ar="كيس ميكس كبير" data-name-en="Large Mix Bag" data-price="1500" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="bkt_n">سطل بحري</span><span class="bag-price">2200 ج.م</span></div><div class="bag-desc" data-tr="bkt_d">📦 2 كيلو ميكس سي فود + أرز</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="mixXL"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="mixXL"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><button class="add-to-cart-bag-simple" data-name-ar="سطل بحري" data-name-en="Seafood Bucket" data-price="2200" data-tr="btn_add">➕ أضف للسلة</button></div>
+</div>
+<div class="bag-category"><h3 data-tr="cat_other">🦑 أصناف أخرى</h3>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="crab_n">كيس كابوريا</span><span class="bag-price">300 ج.م</span></div><div class="bag-desc" data-tr="crab_d">🦀 كيس كابوريا طازج</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="crab"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="crab"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><button class="add-to-cart-bag-simple" data-name-ar="كيس كابوريا" data-name-en="Crab Bag" data-price="300" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="oys_n">كيس محار</span><span class="bag-price">260 ج.م</span></div><div class="bag-desc" data-tr="oys_d">🐚 كيس محار طازج</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="oyster"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="oyster"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><button class="add-to-cart-bag-simple" data-name-ar="كيس محار" data-name-en="Oyster Bag" data-price="260" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="fish_n">كيس سمك فيلية</span><span class="bag-price">300 ج.م</span></div><div class="bag-desc" data-tr="fish_d">🐟 كيس سمك فيلية طازج</div><div class="options-row"><div class="option-group"><label data-tr="lbl_heat">🌶️ الحرارة</label><div class="heat-options" data-bag="fish"><span class="heat-btn" data-heat="عادي" data-tr="h_mild">عادي</span><span class="heat-btn" data-heat="وسط" data-tr="h_med">وسط</span><span class="heat-btn" data-heat="نار" data-tr="h_hot">نار</span></div></div></div><div class="option-group"><label data-tr="lbl_sauce">🥫 اختيار الصوص</label><div class="sauce-options" data-bag="fish"><span class="sauce-btn" data-sauce="Cajun" data-tr="s_caj">كـجـيـن</span><span class="sauce-btn" data-sauce="Butter Garlic" data-tr="s_but">زبدة وثوم</span><span class="sauce-btn" data-sauce="Lemon Pepper" data-tr="s_lem">فلفل ليمون</span><span class="sauce-btn" data-sauce="Curry" data-tr="s_cur">كريمة كاري</span><span class="sauce-btn" data-sauce="Pirates" data-tr="s_pir">بـايـرتـس</span></div></div><button class="add-to-cart-bag-simple" data-name-ar="كيس سمك فيلية" data-name-en="Fish Fillet Bag" data-price="300" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="octo_n">كيس أخطبوط</span><span class="bag-price" data-tr="today_p">سعر اليوم</span></div><div class="bag-desc" data-tr="octo_d">🐙 كيس أخطبوط طازج - يرجى التواصل للسعر</div><button class="add-to-cart-bag-simple" data-name-ar="كيس أخطبوط (سعر اليوم)" data-name-en="Octopus Bag (Today's Price)" data-price="0" data-wa="true" data-tr="btn_ask">📞 استفسر عن السعر</button></div>
+<div class="bag-card"><div class="bag-header"><span class="bag-name" data-tr="lob_n">كيس استاكوزا</span><span class="bag-price" data-tr="today_p">سعر اليوم</span></div><div class="bag-desc" data-tr="lob_d">🦞 كيس استاكوزا طازج - يرجى التواصل للسعر</div><button class="add-to-cart-bag-simple" data-name-ar="كيس استاكوزا (سعر اليوم)" data-name-en="Lobster Bag (Today's Price)" data-price="0" data-wa="true" data-tr="btn_ask">📞 استفسر عن السعر</button></div>
+</div>
+</div></div></div>
+
+<!-- MODAL GRILLED & FRIED (كامل) -->
+<div class="menu-modal-overlay" id="grilledFriedModal"><div class="menu-modal"><button class="modal-close" id="closeGrilledFriedModal">&times;</button><div class="modal-inner">
+<p class="modal-brand">☠ Shrimp Pirates ☠</p>
+<h2 class="modal-title" data-tr="modal_grilled_fried">🍤 مشاوي ومقليات</h2>
+<div class="modal-title-line"><span></span><svg width="18" viewBox="0 0 24 24" fill="#fcd34d"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span></span></div>
+<div class="bag-category"><h3 data-tr="cat_fried">🍟 مقليات</h3>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="fried_shrimp">🍤 سلة جمبري مقلي</span><span class="grill-price-tag">350 ج.م</span></div><button class="add-item-btn add-fried-to-cart" data-name-ar="سلة جمبري مقلي" data-name-en="Fried Shrimp Basket" data-price="350" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="fried_calamari">🦑 سلة كلماري مقلي</span><span class="grill-price-tag">280 ج.م</span></div><button class="add-item-btn add-fried-to-cart" data-name-ar="سلة كلماري مقلي" data-name-en="Fried Calamari Basket" data-price="280" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="fried_mix">🍤🐙 سلة ميكس مقلي</span><span class="grill-price-tag">395 ج.م</span></div><button class="add-item-btn add-fried-to-cart" data-name-ar="سلة ميكس مقلي" data-name-en="Fried Mix Basket" data-price="395" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="fried_fish_sticks">🐟 سلة أصابع السمك</span><span class="grill-price-tag">260 ج.م</span></div><button class="add-item-btn add-fried-to-cart" data-name-ar="سلة أصابع السمك" data-name-en="Fish Sticks Basket" data-price="260" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="fried_cuttlefish">🐙 سلة سبيط مقلي</span><span class="grill-price-tag" data-tr="today_price">سعر اليوم</span></div><button class="add-to-cart-bag-simple" data-name-ar="سلة سبيط مقلي" data-name-en="Fried Cuttlefish Basket" data-price="0" data-wa="true" data-tr="btn_ask">📞 استفسر عن السعر</button></div>
+</div>
+<div class="bag-category"><h3 data-tr="cat_grilled">🔥 مشاوي</h3>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="grilled_shrimp">🍤 جمبري مشوي</span><span class="grill-price-tag">360 ج.م</span></div><button class="add-item-btn add-grilled-to-cart" data-name-ar="جمبري مشوي" data-name-en="Grilled Shrimp" data-price="360" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="grilled_fillet">🐟 فيليه مشوي</span><span class="grill-price-tag">270 ج.م</span></div><button class="add-item-btn add-grilled-to-cart" data-name-ar="فيليه مشوي" data-name-en="Grilled Fillet" data-price="270" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="grilled_crab">🦀 كابوريا مشوي</span><span class="grill-price-tag">370 ج.م</span></div><button class="add-item-btn add-grilled-to-cart" data-name-ar="كابوريا مشوي" data-name-en="Grilled Crab" data-price="370" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="grilled_salmon">🐟 سالمون مشوي</span><span class="grill-price-tag">390 ج.م</span></div><button class="add-item-btn add-grilled-to-cart" data-name-ar="سالمون مشوي" data-name-en="Grilled Salmon" data-price="390" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="grill-card"><div class="grill-header"><span class="grill-name" data-tr="grilled_mix">🍤🐟 ميكس مشوي</span><span class="grill-price-tag">395 ج.م</span></div><button class="add-item-btn add-grilled-to-cart" data-name-ar="ميكس مشوي" data-name-en="Grilled Mix" data-price="395" data-tr="btn_add">➕ أضف للسلة</button></div>
+</div>
+</div></div></div>
+
+<!-- MODAL SOUPS & PASTA (كامل) -->
+<div class="menu-modal-overlay" id="soupsPastaModal"><div class="menu-modal"><button class="modal-close" id="closeSoupsPastaModal">&times;</button><div class="modal-inner">
+<p class="modal-brand">☠ Shrimp Pirates ☠</p>
+<h2 class="modal-title" data-tr="modal_soups_pasta">🍜 شوربات ومكرونات</h2>
+<div class="modal-title-line"><span></span><svg width="18" viewBox="0 0 24 24" fill="#fcd34d"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span></span></div>
+<div class="bag-category"><h3 data-tr="cat_soups">🥣 شوربات</h3>
+<div class="soup-card"><div class="soup-header"><span class="soup-name" data-tr="soup_1">🍲 شوربة كريمة سي فود</span><span class="soup-price-tag">160 ج.م</span></div><div class="bag-desc" data-tr="soup_1_desc">جمبري مخلي + كلماري + فيليه</div><button class="add-item-btn add-soup-to-cart" data-name-ar="شوربة كريمة سي فود" data-name-en="Cream Seafood Soup" data-price="160" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="soup-card"><div class="soup-header"><span class="soup-name" data-tr="soup_2">🍲 شوربة كريمة جمبري</span><span class="soup-price-tag">155 ج.م</span></div><div class="bag-desc" data-tr="soup_2_desc">جمبري مخلي فقط</div><button class="add-item-btn add-soup-to-cart" data-name-ar="شوربة كريمة جمبري" data-name-en="Cream Shrimp Soup" data-price="155" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="soup-card"><div class="soup-header"><span class="soup-name" data-tr="soup_3">🍜 شوربة توم يم</span><span class="soup-price-tag">160 ج.م</span></div><div class="bag-desc" data-tr="soup_3_desc">جمبري مخلي + كلماري + فيليه</div><button class="add-item-btn add-soup-to-cart" data-name-ar="شوربة توم يم" data-name-en="Tom Yum Soup" data-price="160" data-tr="btn_add">➕ أضف للسلة</button></div>
+<div class="soup-card"><div class="soup-header"><span class="soup-name" data-tr="soup_4">🏴‍☠️ شوربة القراصنة</span><span class="soup-price-tag">200 ج.م</span></div><div class="bag-desc" data-tr="soup_4_desc">جمبري قشر ومخلي + كلماري + فيليه + كابوريا + محار البحر</div><button class="add-item-btn add-soup-to-cart" data-name-ar="شوربة القراصنة" data-name-en="Pirates Soup" data-price="200" data-tr="btn_add">➕ أضف للسلة</button></div>
+</div>
+<div class="bag-category"><h3 data-tr="cat_pasta">🍝 مكرونات</h3>
+<div class="pasta-card"><div class="pasta-header"><span class="pasta-name" data-tr="pasta_1">🍝 مكرونة وايت سادة</span><span class="pasta-price-tag">95 ج.م</span></div><button class="add-item-btn add-pasta-to-cart" data-name-ar="مكرونة وايت سادة" data-name-en="White Pasta Plain" data-price="95" data-tr="btn_add">➕ أضف للسلة</button>
+<div class="extras-group"><div class="extras-title" data-tr="extras_title">➕ إضافات اختيارية</div><div class="extras-options"><span class="extra-btn" data-extra-ar="جبنة موتزاريلا" data-extra-en="Mozzarella Cheese" data-price="35" data-tr="e_mozza">🧀 جبنة موتزاريلا +35</span><span class="extra-btn" data-extra-ar="فلفل هالبينو" data-extra-en="Jalapeno" data-price="15" data-tr="e_jalap">🌶️ فلفل هالبينو +15</span></div></div></div>
+<div class="pasta-card"><div class="pasta-header"><span class="pasta-name" data-tr="pasta_2">🍝 مكرونة بنا جمبري</span><span class="pasta-price-tag">165 ج.م</span></div><button class="add-item-btn add-pasta-to-cart" data-name-ar="مكرونة بنا جمبري" data-name-en="Penne Shrimp Pasta" data-price="165" data-tr="btn_add">➕ أضف للسلة</button>
+<div class="extras-group"><div class="extras-title" data-tr="extras_title">➕ إضافات اختيارية</div><div class="extras-options"><span class="extra-btn" data-extra-ar="جبنة موتزاريلا" data-extra-en="Mozzarella Cheese" data-price="35" data-tr="e_mozza">🧀 جبنة موتزاريلا +35</span><span class="extra-btn" data-extra-ar="فلفل هالبينو" data-extra-en="Jalapeno" data-price="15" data-tr="e_jalap">🌶️ فلفل هالبينو +15</span></div></div></div>
+<div class="pasta-card"><div class="pasta-header"><span class="pasta-name" data-tr="pasta_3">🍝 مكرونة فوتوتشيني جمبري</span><span class="pasta-price-tag">175 ج.م</span></div><button class="add-item-btn add-pasta-to-cart" data-name-ar="مكرونة فوتوتشيني جمبري" data-name-en="Fettuccine Shrimp Pasta" data-price="175" data-tr="btn_add">➕ أضف للسلة</button>
+<div class="extras-group"><div class="extras-title" data-tr="extras_title">➕ إضافات اختيارية</div><div class="extras-options"><span class="extra-btn" data-extra-ar="جبنة موتزاريلا" data-extra-en="Mozzarella Cheese" data-price="35" data-tr="e_mozza">🧀 جبنة موتزاريلا +35</span><span class="extra-btn" data-extra-ar="فلفل هالبينو" data-extra-en="Jalapeno" data-price="15" data-tr="e_jalap">🌶️ فلفل هالبينو +15</span></div></div></div>
+<div class="pasta-card"><div class="pasta-header"><span class="pasta-name" data-tr="pasta_4">🍤 مكرونة فرايد شريمب</span><span class="pasta-price-tag">175 ج.م</span></div><button class="add-item-btn add-pasta-to-cart" data-name-ar="مكرونة فرايد شريمب" data-name-en="Fried Shrimp Pasta" data-price="175" data-tr="btn_add">➕ أضف للسلة</button>
+<div class="extras-group"><div class="extras-title" data-tr="extras_title">➕ إضافات اختيارية</div><div class="extras-options"><span class="extra-btn" data-extra-ar="جبنة موتزاريلا" data-extra-en="Mozzarella Cheese" data-price="35" data-tr="e_mozza">🧀 جبنة موتزاريلا +35</span><span class="extra-btn" data-extra-ar="فلفل هالبينو" data-extra-en="Jalapeno" data-price="15" data-tr="e_jalap">🌶️ فلفل هالبينو +15</span></div></div></div>
+</div>
+</div></div></div>
+
+<script>
+(function(){
+  // Animate contact cards on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('animated');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.contact-card').forEach(el => observer.observe(el));
+  
+  // Toast function
+  const toast = document.getElementById('toastMsg');
+  function showToast(msg) { toast.innerText = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2000); }
+  
+  var lang='ar', saved={};
+  var T={
+    nav_home:'Home',nav_menu:'Menu',nav_about:'About',nav_contact:'Contact',
+    hero_badge:'For seafood lovers of all ages',hero_title:'From the Depths',hero_btn:'View Menu',hero_link:'About Us →',
+    menu_title:'Food Menu',dish_trays:'Trays',dish_bags:'Shrimp Bags',dish_grilled_fried:'Grilled & Fried',dish_soup_pasta:'Soups & Pasta',
+    dish_trays_hint:'✨ Click to view trays ✨',dish_bags_hint:'✨ Click to view bags ✨',dish_grilled_hint:'✨ Click to view ✨',dish_soup_hint:'✨ Click to view ✨',
+    about_title:'About Us',about_text:'At Shrimp Pirates we serve the finest fresh seafood with unique flavors from around the world. High quality, reasonable prices, and a unique maritime atmosphere. ⚓🏴‍☠️',
+    contact_title:'Contact Us',c_wa_t:'WhatsApp',c_wa_d:'Order directly',c_wa_l:'Contact now →',
+    c_ph_t:'Call Us',c_ph_d:'Landline',c_fb_t:'Facebook',c_fb_d:'Follow us',c_fb_l:'Visit us →',
+    c_ig_t:'Instagram',c_ig_d:'See latest orders',c_ig_l:'Follow us →',
+    footer_copy:'© 2026 SHRIMP PIRATES — All rights reserved',
+    cart_title:'🛒 Shopping Cart',cart_empty:'Cart is empty',cart_total:'Total:',cart_checkout:'Confirm Order via WhatsApp 📲',
+    modal_trays:'Trays',modal_bags:'🍤 Shrimp Bags',modal_grilled_fried:'🍤 Grilled & Fried',modal_soups_pasta:'🍜 Soups & Pasta',
+    cat_small:'🍤 Small Shrimp',cat_med:'🍤 Medium Shrimp',cat_large:'🍤 Large Shrimp',
+    cat_mix:'🦐 Mix Bags (Shrimp - Crab - Oyster)',cat_other:'🦑 Other Items',cat_fried:'🍟 Fried',cat_grilled:'🔥 Grilled',cat_soups:'🥣 Soups',cat_pasta:'🍝 Pasta',
+    lbl_heat:'🌶️ Spice Level',lbl_sauce:'🥫 Choose Sauce',lbl_extras:'➕ Extras',extras_title:'➕ Optional Extras',
+    h_mild:'Mild',h_med:'Medium',h_hot:'Hot',
+    s_caj:'Cajun',s_but:'Butter & Garlic',s_lem:'Lemon Pepper',s_cur:'Cream Curry',s_pir:'Pirates',
+    e_corn:'Sweet Corn +35',e_pas:'Spaghetti +35',e_mozza:'Mozzarella +35',e_jalap:'Jalapeno +15',
+    btn_add:'➕ Add to Cart',btn_ask:'📞 Ask for Price',
+    bag10:'10 Pieces with Rice',bag15:'15 Pieces with Rice',bag25:'25 Pieces with Rice',
+    ds10:'📦 10 small shrimp + rice',ds15:'📦 15 small shrimp + rice',ds25:'📦 25 small shrimp + rice',
+    dm10:'📦 10 medium shrimp + rice',dm15:'📦 15 medium shrimp + rice',dm25:'📦 25 medium shrimp + rice',
+    dl10:'📦 10 large shrimp + rice',dl15:'📦 15 large shrimp + rice',dl25:'📦 25 large shrimp + rice',
+    mxs_n:'Small Mix Bag',mxs_d:'📦 Half kg mix seafood + rice',
+    mxm_n:'Medium Mix Bag',mxm_d:'📦 1 kg mix seafood + rice',
+    mxl_n:'Large Mix Bag',mxl_d:'📦 1.5 kg mix seafood + rice',
+    bkt_n:'Seafood Bucket',bkt_d:'📦 2 kg mix seafood + rice',
+    crab_n:'Crab Bag',crab_d:'🦀 Fresh crab bag',
+    oys_n:'Oyster Bag',oys_d:'🐚 Fresh oyster bag',
+    fish_n:'Fish Fillet Bag',fish_d:'🐟 Fresh fish fillet bag',
+    octo_n:'Octopus Bag',octo_d:'🐙 Fresh octopus bag - Contact for price',
+    lob_n:'Lobster Bag',lob_d:'🦞 Fresh lobster bag - Contact for price',
+    today_p:"Today's Price",today_price:"Today's Price",
+    fried_shrimp:'🍤 Fried Shrimp Basket',fried_calamari:'🦑 Fried Calamari Basket',fried_mix:'🍤🐙 Fried Mix Basket',
+    fried_fish_sticks:'🐟 Fish Sticks Basket',fried_cuttlefish:'🐙 Fried Cuttlefish Basket',
+    grilled_shrimp:'🍤 Grilled Shrimp',grilled_fillet:'🐟 Grilled Fillet',grilled_crab:'🦀 Grilled Crab',
+    grilled_salmon:'🐟 Grilled Salmon',grilled_mix:'🍤🐟 Grilled Mix',
+    soup_1:'🍲 Cream Seafood Soup',soup_1_desc:'Shrimp + Calamari + Fish Fillet',
+    soup_2:'🍲 Cream Shrimp Soup',soup_2_desc:'Shrimp only',
+    soup_3:'🍜 Tom Yum Soup',soup_3_desc:'Shrimp + Calamari + Fish Fillet',
+    soup_4:'🏴‍☠️ Pirates Soup',soup_4_desc:'Shrimp + Calamari + Fish + Crab + Oyster',
+    pasta_1:'🍝 White Pasta Plain',pasta_2:'🍝 Penne Shrimp Pasta',pasta_3:'🍝 Fettuccine Shrimp Pasta',pasta_4:'🍤 Fried Shrimp Pasta',
+    t1n:'🍽️ Al-Baraka Tray',t1p:'👥 Serves 1-2',t2n:'🍽️ Ramadan Sofra Tray',t2p:'👥 Serves 3-4',t3n:'🍽️ Al-Fanoos Tray',
+    t4n:'🍽️ Al-Bahar Tray',t4p:'👥 Serves 2-3',t5n:'🍽️ Al-Lamma Tray',t6n:'🍽️ Ramadan Madfaa Tray',t6p:'👥 Serves 4-5',t7n:'🍽️ Ramadan Pirates Tray',
+    tg1:'🍤 4 Butterfly Shrimp',tg2:'🍤 4 Fried H&T Shrimp',tg3:'🐟 4 Fried Fillet',tg4:'🐚 3 Sea Clams',tg_rice:'🍚 Fisherman Rice',
+    tg_salad1:'🥗 1 Salad',tg_sauce2:'🥫 2 Sauces',tg_qbf:'🍤 ¼ Butterfly Shrimp',tg_qgr:'🍤 ¼ Grilled Spiced Shrimp',
+    tg_qfr:'🍤 ¼ Fried H&T Shrimp',tg_qcr:'🐟 ¼ Crispy Fish Fillet',tg_qcb:'🦀 ¼ Grilled Crab',tg_salad4:'🥗 4 Salads',
+    tg_sauce4:'🥫 4 Sauces',tg_6bf:'🍤 6 Butterfly Shrimp',tg_2cb:'🦀 2 Spiced Crab',tg_6fr:'🍤 6 Fried H&T Shrimp',tg_4cr:'🐟 4 Crispy Fillet',
+    tg_4cl:'🐚 4 Sea Clams',tg_salad2:'🥗 2 Salads',tg_qcl:'🐚 ¼ Sea Clams',tg_salad3:'🥗 3 Salads',tg_hbf:'🍤 ½ Butterfly Shrimp',
+    tg_cjb:'🍤 1 Cajun Shrimp Bag',tg_hfr:'🍤 ½ Fried H&T Shrimp',tg_hcr:'🐟 ½ Crispy Fish Fillet',tg_hgr:'🍤 ½ Grilled Shrimp',
+    tg_qoy:'🐚 ¼ Oyster',tg_salad5:'🥗 5 Salads',tg_sauce6:'🥫 6 Sauces',tg_kbf:'🍤 1kg Butterfly Shrimp',tg_kgr:'🍤 1kg Grilled Shrimp',
+    tg_kfr:'🍤 1kg Fried H&T Shrimp',tg_hoy:'🐚 ½ Oyster',tg_kcb:'🦀 1kg Grilled Crab',tg_salad10:'🥗 10 Salads',tg_sauce10:'🥫 10 Sauces'
+  };
+
+  function switchLang(){
+    let els=document.querySelectorAll('[data-tr]');
+    if(lang==='ar'){
+      els.forEach(el=>saved[el.dataset.tr]=el.innerText);
+      els.forEach(el=>{let k=el.dataset.tr;if(T[k])el.innerText=T[k]});
+      lang='en';document.documentElement.lang='en';document.documentElement.dir='ltr';
+      document.getElementById('langLabel').innerText='عربي';
+    }else{
+      els.forEach(el=>{let k=el.dataset.tr;if(saved[k])el.innerText=saved[k]});
+      lang='ar';document.documentElement.lang='ar';document.documentElement.dir='rtl';
+      document.getElementById('langLabel').innerText='EN';
+    }
+  }
+  document.getElementById('langToggle').addEventListener('click',switchLang);
+  
+  let v=document.getElementById('heroVideo');
+  if(v) v.addEventListener('ended',()=>{v.currentTime=0;v.play()});
+  document.getElementById('scrollToMenuBtn').addEventListener('click',e=>{e.preventDefault();document.getElementById('menuSection').scrollIntoView({behavior:'smooth'})});
+  
+  let cart=JSON.parse(localStorage.getItem('shrimpCart'))||[];
+  function saveCart(){localStorage.setItem('shrimpCart',JSON.stringify(cart));updateCartUI()}
+  function updateCartUI(){
+    let cs=document.getElementById('cartCount'),ts=document.getElementById('cartTotalPrice'),cl=document.getElementById('cartItemsList');
+    let total=0,cnt=0;
+    if(!cart.length){cl.innerHTML='<div class="empty-cart-msg">'+(lang==='ar'?'السلة فارغة':'Cart is empty')+'</div>';cs.innerText='0';ts.innerText='0'+(lang==='ar'?' ج.م':' EGP');return}
+    let html='';
+    cart.forEach((it,i)=>{total+=it.price*it.qty;cnt+=it.qty;html+=`<div class="cart-item"><div><div style="font-weight:700">${it.name}</div><div style="color:var(--muted);font-size:13px">${it.price}${lang==='ar'?' ج.م':' EGP'}</div></div><div style="display:flex;gap:8px"><span style="font-weight:900">×${it.qty}</span><button class="cart-remove" data-i="${i}">${lang==='ar'?'حذف':'Remove'}</button></div></div>`});
+    cl.innerHTML=html;cs.innerText=cnt;ts.innerText=total+(lang==='ar'?' ج.م':' EGP');
+    document.querySelectorAll('.cart-remove').forEach(b=>b.addEventListener('click',function(){cart.splice(+this.dataset.i,1);saveCart();showToast(lang==='ar'?'🗑 تم الحذف':'Removed')}));
+  }
+  function addToCart(name,price){
+    if(!price){window.open(`https://wa.me/201010505747?text=${encodeURIComponent((lang==='ar'?'أستفسر عن سعر ':'Ask for price ')+name)}`,'_blank');return}
+    let ex=cart.find(i=>i.name===name);
+    if(ex)ex.qty++;else cart.push({name,price,qty:1});
+    saveCart();showToast(`✅ ${lang==='ar'?'تمت الإضافة':'Added'}`);
+  }
+  
+  let sb=document.getElementById('cartSidebar');
+  document.getElementById('cartIcon').addEventListener('click',()=>sb.classList.add('open'));
+  document.getElementById('closeCartBtn').addEventListener('click',()=>sb.classList.remove('open'));
+  document.addEventListener('click',e=>{if(sb.classList.contains('open')&&!sb.contains(e.target)&&!document.getElementById('cartIcon').contains(e.target))sb.classList.remove('open')});
+  
+  let tm=document.getElementById('traysModal'),bm=document.getElementById('bagsModal'),gm=document.getElementById('grilledFriedModal'),sm=document.getElementById('soupsPastaModal');
+  document.getElementById('openTraysBtn').addEventListener('click',()=>{tm.classList.add('active');document.body.style.overflow='hidden'});
+  document.getElementById('openBagsBtn').addEventListener('click',()=>{bm.classList.add('active');document.body.style.overflow='hidden'});
+  document.getElementById('openGrilledFriedBtn').addEventListener('click',()=>{gm.classList.add('active');document.body.style.overflow='hidden'});
+  document.getElementById('openSoupsPastaBtn').addEventListener('click',()=>{sm.classList.add('active');document.body.style.overflow='hidden'});
+  document.getElementById('closeTraysModal').addEventListener('click',()=>{tm.classList.remove('active');document.body.style.overflow=''});
+  document.getElementById('closeBagsModal').addEventListener('click',()=>{bm.classList.remove('active');document.body.style.overflow=''});
+  document.getElementById('closeGrilledFriedModal').addEventListener('click',()=>{gm.classList.remove('active');document.body.style.overflow=''});
+  document.getElementById('closeSoupsPastaModal').addEventListener('click',()=>{sm.classList.remove('active');document.body.style.overflow=''});
+  [tm,bm,gm,sm].forEach(m=>m.addEventListener('click',e=>{if(e.target===m){m.classList.remove('active');document.body.style.overflow=''}}));
+  
+  document.querySelectorAll('.add-tray-to-cart').forEach(btn=>btn.addEventListener('click',function(){let card=this.closest('.tray-card');addToCart(lang==='en'?card.dataset.nameEn:card.dataset.nameAr,+card.dataset.price)}));
+  document.querySelectorAll('.add-fried-to-cart').forEach(btn=>btn.addEventListener('click',function(){addToCart(lang==='en'?this.dataset.nameEn:this.dataset.nameAr,+this.dataset.price)}));
+  document.querySelectorAll('.add-grilled-to-cart').forEach(btn=>btn.addEventListener('click',function(){addToCart(lang==='en'?this.dataset.nameEn:this.dataset.nameAr,+this.dataset.price)}));
+  document.querySelectorAll('.add-soup-to-cart').forEach(btn=>btn.addEventListener('click',function(){addToCart(lang==='en'?this.dataset.nameEn:this.dataset.nameAr,+this.dataset.price)}));
+  document.querySelectorAll('.add-pasta-to-cart').forEach(btn=>btn.addEventListener('click',function(){let card=this.closest('.pasta-card'),baseName=lang==='en'?this.dataset.nameEn:this.dataset.nameAr,basePrice=+this.dataset.price,extras=[];card.querySelectorAll('.extra-btn.active').forEach(e=>{extras.push(lang==='en'?e.dataset.extraEn:e.dataset.extraAr);basePrice+=+e.dataset.price});addToCart(baseName+(extras.length?' + '+extras.join(', '):''),basePrice)}));
+  
+  function initSelectors(){
+    document.querySelectorAll('.heat-options').forEach(c=>{let bs=c.querySelectorAll('.heat-btn');bs.forEach(b=>{b.addEventListener('click',()=>{bs.forEach(x=>x.classList.remove('active'));b.classList.add('active')});if(b.dataset.heat==='عادي')b.classList.add('active')})});
+    document.querySelectorAll('.sauce-options').forEach(c=>{let bs=c.querySelectorAll('.sauce-btn');bs.forEach(b=>{b.addEventListener('click',()=>{bs.forEach(x=>x.classList.remove('active'));b.classList.add('active')});if(b.dataset.sauce==='Cajun')b.classList.add('active')})});
+    document.querySelectorAll('.extras-options').forEach(c=>{c.querySelectorAll('.extra-btn').forEach(b=>b.addEventListener('click',function(){this.classList.toggle('active')}))});
+  }
+  document.querySelectorAll('.add-to-cart-bag').forEach(btn=>btn.addEventListener('click',function(){let card=this.closest('.bag-card'),baseName=lang==='en'?this.dataset.nameEn:this.dataset.nameAr,basePrice=+this.dataset.basePrice,hEl=card.querySelector('.heat-btn.active'),sEl=card.querySelector('.sauce-btn.active'),heat=hEl?hEl.innerText:'عادي',sauce=sEl?sEl.innerText:'كـجـيـن',extras=[];card.querySelectorAll('.extra-btn.active').forEach(e=>{extras.push(lang==='en'?e.dataset.extraEn:e.dataset.extraAr);basePrice+=+e.dataset.price});addToCart(`${baseName} - ${sauce} + ${heat}${extras.length?' + '+extras.join(', '):''}`,basePrice)}));
+  document.querySelectorAll('.add-to-cart-bag-simple').forEach(btn=>btn.addEventListener('click',function(){let card=this.closest('.bag-card'),baseName=lang==='en'?this.dataset.nameEn:this.dataset.nameAr,basePrice=+this.dataset.price;if(this.dataset.wa==='true'){window.open(`https://wa.me/201010505747?text=${encodeURIComponent((lang==='ar'?'أستفسر عن سعر ':'Ask for price ')+baseName)}`,'_blank');return}let hEl=card?.querySelector('.heat-btn.active'),sEl=card?.querySelector('.sauce-btn.active'),heat=hEl?hEl.innerText:'عادي',sauce=sEl?sEl.innerText:'كـجـيـن';addToCart(`${baseName} - ${sauce} + ${heat}`,basePrice);this.classList.add('added');this.innerText=`✅ ${lang==='ar'?'تمت الإضافة':'Added'}`;setTimeout(()=>{this.classList.remove('added');this.innerText=lang==='ar'?'➕ أضف للسلة':'➕ Add to Cart'},1200)}));
+  initSelectors();
+  
+  document.getElementById('checkoutBtn').addEventListener('click',function(){
+    if(!cart.length){showToast(lang==='ar'?'⚠️ السلة فارغة':'Cart is empty!');return}
+    let msg=`${lang==='ar'?'🦐 *طلب جديد من شرمب بيرتس* 🦐':'🦐 *New Order from Shrimp Pirates* 🦐'}%0A%0A`,total=0;
+    cart.forEach(it=>{total+=it.price*it.qty;msg+=`▪️ ${it.name} × ${it.qty} = ${it.price*it.qty}${lang==='ar'?' ج.م':' EGP'}%0A`});
+    msg+=`%0A💰 *${lang==='ar'?'الإجمالي الكلي:':'Total:'}* ${total}${lang==='ar'?' ج.م':' EGP'}%0A%0A📍 ${lang==='ar'?'الرجاء تأكيد الطلب.':'Please confirm the order.'}`;
+    window.open(`https://wa.me/201010505747?text=${msg}`,'_blank');
+    cart=[];saveCart();showToast(lang==='ar'?'🎉 تم إرسال طلبك! شكراً لك ♥':'🎉 Order sent! Thank you ♥');sb.classList.remove('open')
+  });
+  updateCartUI();
+})();
+</script>
+</body>
+</html>
